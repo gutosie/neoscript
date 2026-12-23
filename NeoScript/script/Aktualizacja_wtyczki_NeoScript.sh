@@ -7,6 +7,9 @@ if `grep -q 'osd.language=pl_PL' </etc/enigma2/settings`; then
 fi
 echo "Script by - gutosie"
 [ $PL ] && echo "Pobieranie wtyczki z sieci" || echo "Downloading plugin from the web...";
+if [ -f /tmp//iNS.sh ] ; then
+    rm -f /tmp//iNS.sh
+fi
 sleep 2
 cd /tmp 
 if [ -f /usr/bin/wget ] ; then
@@ -49,10 +52,6 @@ if [ ! -f /tmp/iNS.sh ] ; then
     fi
 fi
 sleep 2
-if [ -f /tmp//iNS.sh ] ; then
-    rm -f /tmp//iNS.sh
-fi 
 cd /
 [ $PL ] && echo "K O N I E C" || echo "F I N I S H"
 exit 0
-
